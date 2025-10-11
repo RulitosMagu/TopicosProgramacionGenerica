@@ -1,6 +1,36 @@
 #include "func.h"
 #include <stdlib.h>
 #include <string.h>
+//otras funciones
+void *mbsearch(const void *base, const void *buscado, size_t ce, size_t tam,int (*cmp)(const void *, const void *)){
+
+   size_t pm;
+
+   while(ce>0){
+        pm= ce/2;
+        const void *midelem = (const char*)base + (pm*tam);
+        int res = cmp(midelem, buscado);
+
+          if(res==0)
+            return (void*)midelem;
+          else if(res<0){
+                base = (const char*)midelem+tam;
+                ce = ce-pm-1;
+          }
+
+          else if(res>0)
+            ce = pm;
+
+   }
+
+
+
+   return NULL;
+
+
+
+}
+
 
 //ej 3.9
 int porAsc(const void *a, const void *b){

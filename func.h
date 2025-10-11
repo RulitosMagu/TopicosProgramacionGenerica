@@ -1,7 +1,8 @@
 #ifndef FUNC_H_INCLUDED
 #define FUNC_H_INCLUDED
 #include <stdlib.h>
-
+//otras func
+void *mbsearch(const void *base, const void *buscado, size_t ce, size_t tam,int (*cmp)(const void *, const void *));
 
 //ejercicio 3.9
 int porAsc(const void *a, const void *b);
