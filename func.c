@@ -32,6 +32,90 @@ void *mbsearch(const void *base, const void *buscado, size_t ce, size_t tam,int 
 }
 
 
+void filter(void *vec, size_t *ce, size_t tam, int filtro(const void*)){
+    void *pl = vec;
+    void *pe = vec;
+    int contelim =0;
+    size_t i;
+    for(i=0; i<*ce; i++){
+        if(filtro(pl)){
+            memcpy(pe,pl,tam);
+            pe+=tam;
+        }else{
+            contelim++;
+        }
+
+        pl+=tam;
+    }
+
+    *ce = (*ce)-contelim;
+
+}
+
+void ssort(void* vec , size_t ce, size_t tam, int cmp(const void*, const void*)){
+    char *pl = (char *)vec;
+    char *pf = pl + ce * tam;
+
+    for (char *pe = pl; pe < pf - tam; pe += tam) {
+        char *pmin = pe;
+
+
+        for (char *pj = pe + tam; pj < pf; pj += tam) {
+            if (cmp(pj, pmin) < 0)
+                pmin = pj;
+        }
+
+
+        if (pmin != pe) {
+            interGen(pe,pmin,tam);
+        }
+
+    }
+
+}
+void mintergen(void *a, void* b, size_t tam){
+
+    int i =0;
+    char aux;
+    for(i=0;i<tam;i++){
+        aux = *(char*)a;
+        *(char*)a = *(char*)b;
+        *(char*)b = aux;
+        a++;
+        b++;
+
+    }
+}
+
+
+void mmssort(void* vec , size_t ce, size_t tam, int cmp(const void*, const void*)){
+    char *pl = (char*)vec; //puntero lectura al primer elemento
+
+    for(int i=0; i< ce-1; i++){
+        char *pmin = pl + (i*tam); //elemento actual o "minimo" a comparar
+        char *pe = pl +tam + (i*tam); //elemento siguiente al actual
+
+        for(int j=i+1; j<ce; j++){
+            int res = cmp(pe,pmin);
+            if(res <0){
+                pmin = pe;
+            }
+            pe+=tam;
+
+
+        }
+        if(pmin!=pl + i*tam)
+            mintergen(pl+(i*tam),pmin,tam);
+
+    }
+
+
+}
+
+
+
+
+
 //ej 3.9
 int porAsc(const void *a, const void *b){
 
